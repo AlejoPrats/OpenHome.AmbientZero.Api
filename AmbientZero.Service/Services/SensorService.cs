@@ -189,7 +189,7 @@ namespace AmbientZero.Service.Services
 
             if (settings.IsLightEnabled!.Value)
             {
-                if (settings.IsLightOnSchedule!.Value)
+                if (settings.IsLightOnSchedule ?? false)
                 {
                     var actualTime = TimeOnly.FromDateTime(GetTime(DateTime.UtcNow, timeZoneId));
 

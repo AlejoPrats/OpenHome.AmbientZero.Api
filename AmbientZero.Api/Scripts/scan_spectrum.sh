@@ -6,9 +6,9 @@ STA_INT="wlan1"
 nmcli device wifi rescan ifname "$AP_INT" 2>/dev/null || true
 sleep 2
 
-UPLINK_CHAN=$(nmcli -t -f IN-USE,CHAN device wifi list ifname "$STA_INT" 2>/dev/null | grep '^\*:' | cut -d: -f2 || echo "0")
+UPLINK_CHAN=$(sudo nmcli -t -f IN-USE,CHAN device wifi list ifname "$STA_INT" 2>/dev/null | grep '^\*:' | cut -d: -f2 || echo "0")
 
-CURRENT_AP_CHAN=$(nmcli -t -f 802-11-wireless.channel connection show "AmbientZero-AP" 2>/dev/null grep '^\*:' | cut -d: -f2 || echo "0")
+CURRENT_AP_CHAN=$(sudo nmcli -t -f 802-11-wireless.channel connection show "AmbientZero-AP" 2>/dev/null grep '^\*:' | cut -d: -f2 || echo "0")
 
 declare -A CHANNEL_SCORES
 for i in {1..11}; do
@@ -25,7 +25,7 @@ while read -r CHAN SIGNAL; do
     fi
 
     CHANNEL_SCORES[$CHAN]=$(( CHANNEL_SCORES[$CHAN] + SIGNAL ))
-done < <(nmcli -f CHAN,SIGNAL device wifi list ifname "$AP_INT" 2>/dev/null | awk 'NR>1 {print $1, $2}')
+done < <(sudo nmcli -f CHAN,SIGNAL device wifi list ifname "$AP_INT" 2>/dev/null | awk 'NR>1 {print $1, $2}')
 
 BEST_CHAN=1
 LOWEST_COST=99999999

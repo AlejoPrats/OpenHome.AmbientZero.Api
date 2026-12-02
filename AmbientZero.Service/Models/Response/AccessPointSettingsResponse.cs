@@ -11,5 +11,6 @@ namespace AmbientZero.Service.Models.Response
     {
         public string AccessPointName { get; set; }
         public AccessPointAuthMethod AccessPointSecurity { get; set; }
+        public int AccessPointChannel { get; set; }
     }
 }

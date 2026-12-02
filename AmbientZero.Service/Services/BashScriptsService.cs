@@ -153,50 +153,7 @@ namespace AmbientZero.Service.Services
             }
         }
 
-        public async void UpdateApi()
-        {
-            var psi = new ProcessStartInfo
-            {
-                FileName = "/usr/bin/sudo",
-                ArgumentList =
-                {
-                    "/opt/api/Scripts/update_api.sh"
-                },
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-                CreateNoWindow = true
-            };
-
-            using var process = Process.Start(psi);
-            string stdout = await process.StandardOutput.ReadToEndAsync();
-            string stderr = await process.StandardError.ReadToEndAsync();
-            await process.WaitForExitAsync();
-        }
-
-
-        public async void UpdateWeb()
-        {
-            var psi = new ProcessStartInfo
-            {
-                FileName = "/usr/bin/sudo",
-                ArgumentList =
-                {
-                    "/opt/api/Scripts/update_web.sh"
-                },
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-                CreateNoWindow = true
-            };
-
-            using var process = Process.Start(psi);
-            string stdout = await process.StandardOutput.ReadToEndAsync();
-            string stderr = await process.StandardError.ReadToEndAsync();
-            await process.WaitForExitAsync();
-        }
-
-        public async Task UpdateModule(string script, string remoteUrl, bool hasFile = false, int seconds = 10)
+        public async Task UpdateModule(string script, string remoteUrl, string moduleId, bool hasFile = false, int seconds = 10)
         {
             var psi = new ProcessStartInfo
             {
@@ -206,7 +163,8 @@ namespace AmbientZero.Service.Services
                     $"/opt/api/Scripts/{script}",
                     remoteUrl,
                     hasFile.ToString(),
-                    seconds.ToString()
+                    moduleId,
+                    seconds.ToString(),
                 },
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -218,6 +176,37 @@ namespace AmbientZero.Service.Services
             string stdout = await process.StandardOutput.ReadToEndAsync();
             string stderr = await process.StandardError.ReadToEndAsync();
             await process.WaitForExitAsync();
+        }
+
+        public async Task<string> ScanNetworkNoise()
+        {
+            string scriptPath = "/opt/api/Scripts/scan_spectrum.sh";
+
+            var psi = new ProcessStartInfo
+            {
+                FileName = "/usr/bin/sudo",
+                ArgumentList =
+                {
+                    scriptPath
+                },
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+
+            using var process = Process.Start(psi);
+            string stdout = await process.StandardOutput.ReadToEndAsync();
+            string stderr = await process.StandardError.ReadToEndAsync();
+
+            if (process.ExitCode == 0)
+            {
+                return stdout;
+            }
+            else
+            {
+                return string.Empty;
+            }
         }
 
         public void OfflineExecution(string executionType)

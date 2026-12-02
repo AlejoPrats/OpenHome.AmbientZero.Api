@@ -4,6 +4,7 @@ using AmbientZero.Data.Interfaces;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models;
+using AmbientZero.Service.Models.Response;
 using AmbientZero.Service.Models.Result;
 using System;
 using System.Collections.Generic;
@@ -107,6 +108,21 @@ namespace AmbientZero.Service.Services
                 await _bashScriptsService.FreeRam(freeRamMode,ticksResult);
                 return TimeSpan.FromTicks(ticksResult).Seconds;
             }
+        }
+
+        public async Task<WirelessNoiseScanResult?> ScanWirelessNoise()
+        {
+            string scanResult = await _bashScriptsService.ScanNetworkNoise();
+
+            if (scanResult == null)
+            {
+                return null;
+            }
+
+            return JsonSerializer.Deserialize<WirelessNoiseScanResult>(scanResult, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
         }
     }
 }

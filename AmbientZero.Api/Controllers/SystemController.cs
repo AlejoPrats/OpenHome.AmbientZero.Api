@@ -3,10 +3,12 @@ using AmbientZero.Data.Backup;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models;
+using AmbientZero.Service.Models.Response;
 using AmbientZero.Service.Models.Result;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 
 namespace AmbientZero.Api.Controllers
@@ -66,6 +68,22 @@ namespace AmbientZero.Api.Controllers
         {
             int result = await _systemService.FreeRam(freeRamMode);
             return Ok(result);
+        }
+
+        [HttpGet]
+        [Route("ScanNetworkNoise")]
+        public async Task<IActionResult> ScanNetworkNoise()
+        {
+            var result = await _systemService.ScanWirelessNoise();
+
+            if (result is null)
+            {
+                return Problem();
+            }
+            else
+            {
+                return Ok(result);
+            }
         }
 
         [HttpGet]

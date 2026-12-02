@@ -77,6 +77,7 @@ namespace AmbientZero.Data.Constants
         public static readonly string[] AdvancedSettings = [
             ApplicationSecurity,
             AccessPointName,
+            AccessPointChannel,
             AccessPointSecurity,
             CheckForUpdatesEnabled,
             AutomaticUpdatesEnabled,

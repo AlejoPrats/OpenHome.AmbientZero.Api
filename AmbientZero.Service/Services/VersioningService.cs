@@ -117,18 +117,18 @@ namespace AmbientZero.Service.Services
                 return null;
             }
         }
-        
+
         public async Task UpdateModule(UpdateModuleRequest request)
         {
             switch (request.ModuleId.ToString())
             {
                 case ApplicationVersionConstants.APIModuleId:
                     await _bashScriptsService.UpdateModule(ApplicationVersionConstants.APIScript,
-                        "http://192.168.50.170/appRepo/ambientzeroapi.zip",request.HasFile);
+                        "http://192.168.50.170/appRepo/ambientzeroapi.zip", request.ModuleId.ToString(), request.HasFile);
                     break;
                 case ApplicationVersionConstants.WebModuleId:
                     await _bashScriptsService.UpdateModule(ApplicationVersionConstants.WebScript,
-                        "http://192.168.50.170/appRepo/ambientzeroweb.zip",request.HasFile);
+                        "http://192.168.50.170/appRepo/ambientzeroweb.zip", request.ModuleId.ToString(), request.HasFile);
                     break;
             }
         }
@@ -152,7 +152,7 @@ namespace AmbientZero.Service.Services
 
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
-                   await file.CopyToAsync(stream);
+                    await file.CopyToAsync(stream);
                 }
 
                 return true;

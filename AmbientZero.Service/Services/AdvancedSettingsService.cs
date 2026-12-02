@@ -47,6 +47,7 @@ namespace AmbientZero.Service.Services
                 {
                     AccessPointName = advancedSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.AccessPointName).SettingValue!,
                     AccessPointSecurity = (AccessPointAuthMethod)int.Parse(advancedSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.AccessPointSecurity).SettingValue!),
+                    AccessPointChannel = int.Parse(advancedSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.AccessPointChannel).SettingValue!)
                 };
 
                 result.GeneralSettings = new GeneralSettingsResponse()

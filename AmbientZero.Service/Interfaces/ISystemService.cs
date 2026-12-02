@@ -1,4 +1,5 @@
 ﻿using AmbientZero.Service.Constants;
+using AmbientZero.Service.Models.Response;
 using AmbientZero.Service.Models.Result;
 using System;
 using System.Collections.Generic;
@@ -13,6 +14,7 @@ namespace AmbientZero.Service.Interfaces
         Task<DeviceDescription> GetDeviceInformation();
         Task ScheduleReboot();
         Task<int> FreeRam(FreeRamMode freeRamMode);
+        Task<WirelessNoiseScanResult?> ScanWirelessNoise();
 
     }
 }

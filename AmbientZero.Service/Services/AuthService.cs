@@ -23,7 +23,7 @@ namespace AmbientZero.Service.Services
         public AuthService(IOptions<Secrets> secrets,
             IUserRepository userRepository)
         {
-            _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository)); 
+            _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
             _secrets = secrets.Value ?? throw new ArgumentNullException(nameof(secrets));
         }
 
@@ -38,7 +38,11 @@ namespace AmbientZero.Service.Services
 
                 if (passwordVerification == PasswordVerificationResult.Success || passwordVerification == PasswordVerificationResult.SuccessRehashNeeded)
                 {
-                    var claims = new List<Claim> { new Claim("UserId", user.Id.ToString()) };
+                    var claims = new List<Claim> {
+                        new Claim("userId", user.Id.ToString()),
+                        new Claim("userName", user.Username) 
+                    };
+
                     var jwtToken = new JwtSecurityToken(claims: claims, notBefore: DateTime.UtcNow, expires: DateTime.UtcNow.AddHours(2),
                         signingCredentials: new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secrets.TokenEncryptionKey ?? string.Empty)), SecurityAlgorithms.HmacSha256Signature));
                     return new JwtSecurityTokenHandler().WriteToken(jwtToken);

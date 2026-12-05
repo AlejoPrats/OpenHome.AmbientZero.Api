@@ -4,8 +4,11 @@ using AmbientZero.Data.Interfaces;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models;
+using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Models.Response;
 using AmbientZero.Service.Models.Result;
+using Microsoft.AspNetCore.Http.Json;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,14 +23,21 @@ namespace AmbientZero.Service.Services
         private readonly IMeasurmentLogRepository _measurmentLogRepository;
         private readonly IApplicationSettingRepository _advancedSettingsService;
         private readonly IBashScriptsService _bashScriptsService;
+        private readonly DefinedPath _definedPath;
+        private readonly Filenames _filenames;
+        private readonly JsonSerializerOptions _caseInsensitiveOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 
         public SystemService(IMeasurmentLogRepository measurmentLogRepository,
             IApplicationSettingRepository advancedSettingsService,
-            IBashScriptsService bashScriptsService)
+            IBashScriptsService bashScriptsService,
+            IOptions<DefinedPath> definedPath,
+            IOptions<Filenames> filenames)
         {
             _measurmentLogRepository = measurmentLogRepository ?? throw new ArgumentNullException(nameof(measurmentLogRepository));
             _advancedSettingsService = advancedSettingsService ?? throw new ArgumentNullException(nameof(advancedSettingsService));
             _bashScriptsService = bashScriptsService ?? throw new ArgumentNullException(nameof(bashScriptsService));
+            _definedPath = definedPath?.Value ?? throw new ArgumentNullException(nameof(definedPath));
+            _filenames = filenames?.Value ?? throw new ArgumentNullException(nameof(filenames));
         }
 
         public async Task ScheduleReboot()
@@ -42,7 +52,7 @@ namespace AmbientZero.Service.Services
             await _bashScriptsService.ScheduleReboot(TimeSpan.FromTicks(ticksResult).Seconds);
         }
 
-        private long CalculateSafeRebootTicks(List<DateTime> sensorLastReadingsUtc, TimeSpan interval, TimeSpan bootTime, TimeSpan buffer)
+        private static long CalculateSafeRebootTicks(List<DateTime> sensorLastReadingsUtc, TimeSpan interval, TimeSpan bootTime, TimeSpan buffer)
         {
             long now = DateTime.UtcNow.Ticks;
 
@@ -105,7 +115,7 @@ namespace AmbientZero.Service.Services
                 List<DateTime> sensorLastReadings = _measurmentLogRepository.GetLastReadingsFromAllSensors(DateTime.UtcNow.AddMinutes(-25)).Select(x => x.Date).ToList();
                 var extraShift = TimeSpan.FromMinutes(5);
                 long ticksResult = CalculateSafeRebootTicks(sensorLastReadings, TimeSpan.FromMinutes(20), TimeSpan.Zero, TimeSpan.Zero);
-                await _bashScriptsService.FreeRam(freeRamMode,ticksResult);
+                await _bashScriptsService.FreeRam(freeRamMode, ticksResult);
                 return TimeSpan.FromTicks(ticksResult).Seconds;
             }
         }
@@ -119,10 +129,31 @@ namespace AmbientZero.Service.Services
                 return null;
             }
 
-            return JsonSerializer.Deserialize<WirelessNoiseScanResult>(scanResult, new JsonSerializerOptions
+            return JsonSerializer.Deserialize<WirelessNoiseScanResult>(scanResult, JsonSerializerOptionsConstants.CaseInsensitiveOptions);
+        }
+
+        public async Task<SystemTimeZone[]?> GetTimezones()
+        {
+            if (Directory.Exists(_definedPath.RamDisk))
             {
-                PropertyNameCaseInsensitive = true
-            });
+                string filePath = Path.Combine(_definedPath.RamDisk, _filenames.Timezones);
+                if (!File.Exists(filePath))
+                {
+                    int exitCode = await _bashScriptsService.GenerateTimezones();
+
+                    if (exitCode != 0)
+                    {
+                        return null;
+                    }
+                }
+
+                using FileStream stream = File.OpenRead(filePath);
+                return await JsonSerializer.DeserializeAsync<SystemTimeZone[]>(stream, JsonSerializerOptionsConstants.CaseInsensitiveOptions);
+            }
+            else
+            {
+                return TimeZoneInfo.GetSystemTimeZones().Select(x => new SystemTimeZone() { Id = x.Id, Name = x.DisplayName }).ToArray();
+            }
         }
     }
 }

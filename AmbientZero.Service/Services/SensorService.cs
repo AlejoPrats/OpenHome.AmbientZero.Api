@@ -40,7 +40,7 @@ namespace AmbientZero.Service.Services
             var applicationSettings = _applicationSettingRepository.GetApplicationSettings();
 
             string timeZoneId = applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.TimeZone)?.SettingValue ?? string.Empty;
-            int temperatureFormat = int.Parse(applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.TemperatureSetting)?.SettingValue ?? "0");
+            int temperatureFormat = int.Parse(applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.DefaultUnit)?.SettingValue ?? "0");
             int minBatteryValue = int.Parse(applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.MinBatteryAdcReading)?.SettingValue ?? "1");
             int maxBatteryValue = int.Parse(applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.MaxBatteryAdcReading)?.SettingValue ?? "1");
 
@@ -92,7 +92,7 @@ namespace AmbientZero.Service.Services
             var applicationSettings = _applicationSettingRepository.GetApplicationSettings();
 
             string timeZoneId = applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.TimeZone)?.SettingValue ?? string.Empty;
-            int temperatureFormat = int.Parse(applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.TemperatureSetting)?.SettingValue ?? "0");
+            int temperatureFormat = int.Parse(applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.DefaultUnit)?.SettingValue ?? "0");
             int minBatteryValue = int.Parse(applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.MinBatteryAdcReading)?.SettingValue ?? "1");
             int maxBatteryValue = int.Parse(applicationSettings.FirstOrDefault(x => x.SettingName == ApplicationSettingsConstants.MaxBatteryAdcReading)?.SettingValue ?? "1");
 

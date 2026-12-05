@@ -20,3 +20,5 @@ AmbientZero.Api/ambientZero.db-wal
 /AmbientZero.Api/ambientZero3.db-shm
 /AmbientZero.Api/ambientZero3.db-wal
 .idea/
+AmbientZero.UnitTests/bin/
+AmbientZero.UnitTests/obj/

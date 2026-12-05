@@ -1,4 +1,5 @@
-﻿using AmbientZero.Service.Interfaces;
+﻿using AmbientZero.Data.Constants;
+using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models;
 using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Models.Result;
@@ -110,7 +111,6 @@ namespace AmbientZero.Service.Services
 
         public async Task<DeviceStatusResult?> GetDeviceStatus()
         {
-
             string systemInfoResponse = await _bashScriptService.GetSystemInfo();
 
             if (string.IsNullOrEmpty(systemInfoResponse))
@@ -119,10 +119,7 @@ namespace AmbientZero.Service.Services
             }
             else
             {
-                return JsonSerializer.Deserialize<DeviceStatusResult>(systemInfoResponse, new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                });
+                return JsonSerializer.Deserialize<DeviceStatusResult>(systemInfoResponse, JsonSerializerOptionsConstants.CaseInsensitiveOptions);
             }
         }
     }

@@ -13,6 +13,7 @@ namespace AmbientZero.Service.Interfaces
         Task ConfigureAccessPoint(UpdateAccessPointRequest request);
         Task<string> GetSystemInfo();
         Task FreeRam(FreeRamMode freeRamMode, long delay = 0);
+        Task<int> GenerateTimezones();
         Task<string> GetNetworkAdapterStatus(string adapterName);
         Task<string> ScanNetworkNoise();
         Task UpdateModule(string script, string remoteUrl, string moduleId, bool hasFile = false, int seconds = 10);

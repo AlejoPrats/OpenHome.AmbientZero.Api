@@ -104,7 +104,7 @@ namespace AmbientZero.Api.Controllers
         [Route("FinishOnboardingTour")]
         public IActionResult FinishOnboardingTour()
         {
-            bool result = _onboardingService.FinishOnboardingSetup();
+            bool result = _onboardingService.FinishOnboardingTour();
 
             if (result)
             {

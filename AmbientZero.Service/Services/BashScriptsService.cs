@@ -4,14 +4,7 @@ using AmbientZero.Data.Transactions;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models.Request;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Diagnostics.Metrics;
-using System.Linq;
-using System.Text;
-using System.Threading.Channels;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Service.Services
 {
@@ -121,6 +114,27 @@ namespace AmbientZero.Service.Services
             string stdout = await process.StandardOutput.ReadToEndAsync();
             string stderr = await process.StandardError.ReadToEndAsync();
             await process.WaitForExitAsync();
+        }
+
+        public async Task<int> GenerateTimezones()
+        {
+            var psi = new ProcessStartInfo
+            {
+                FileName = "/usr/bin/sudo",
+                ArgumentList =
+                {
+                    "/opt/api/Scripts/generate-tz.sh"
+                },
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+
+            using var process = Process.Start(psi);
+            process.WaitForExit();
+
+            return process.ExitCode;
         }
 
         public async Task<string> GetNetworkAdapterStatus(string adapterName)

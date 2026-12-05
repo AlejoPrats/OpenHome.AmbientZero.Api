@@ -19,6 +19,8 @@ builder.Services.AddScheduler();
 builder.Services.Configure<ServicesDependencies>(builder.Configuration.GetSection("ServicesDependencies"));
 builder.Services.Configure<BatteryInfo>(builder.Configuration.GetSection("BatteryInfo"));
 builder.Services.Configure<Secrets>(builder.Configuration.GetSection("Secrets"));
+builder.Services.Configure<DefinedPath>(builder.Configuration.GetSection("DefinedPaths"));
+builder.Services.Configure<Filenames>(builder.Configuration.GetSection("Filenames"));
 
 builder.Services.AddServices();
 builder.Services.AddRepositories();

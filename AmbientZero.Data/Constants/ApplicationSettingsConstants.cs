@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AmbientZero.Data.Constants
 {
-    public class ApplicationSettingsConstants
+    public static class ApplicationSettingsConstants
     {
         public const string AdminUsername = "Admin";
 

@@ -43,9 +43,16 @@ namespace AmbientZero.Api.Controllers
 
         [HttpGet]
         [Route("GetTimeZones")]
-        public IEnumerable<SystemTimeZone> GetTimeZones()
+        public async Task<IActionResult> GetTimeZones()
         {
-            return TimeZoneInfo.GetSystemTimeZones().Select(x => new SystemTimeZone() { Id = x.Id, Name = x.DisplayName });
+            var result = await _systemService.GetTimezones();
+
+            if (result is null)
+            {
+                return Problem();
+            }
+
+            return Ok(result);
         }
 
         [HttpGet]

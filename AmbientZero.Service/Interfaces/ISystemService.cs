@@ -15,6 +15,7 @@ namespace AmbientZero.Service.Interfaces
         Task ScheduleReboot();
         Task<int> FreeRam(FreeRamMode freeRamMode);
         Task<WirelessNoiseScanResult?> ScanWirelessNoise();
+        Task<SystemTimeZone[]?> GetTimezones();
 
     }
 }

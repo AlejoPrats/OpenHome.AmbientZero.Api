@@ -186,11 +186,11 @@ public class BackupServiceTests
     private void CreateImportFile()
     {
         string uploadBackupPath = Path.Combine(AppContext.BaseDirectory, "Data", "Import");
-        string backupFileName = "AmbientZero_Import.sql"; 
+        string backupFileName = "AmbientZero_Import.sql";
 
         Directory.CreateDirectory(uploadBackupPath);
-       
-        File.WriteAllText(Path.Combine(uploadBackupPath,backupFileName),
+
+        File.WriteAllText(Path.Combine(uploadBackupPath, backupFileName),
             $"""
         {BackupMetadataConstants.CreatedUtc} 2026-01-01T00:00:00.0000000Z
         {BackupMetadataConstants.SensorsExported} 1

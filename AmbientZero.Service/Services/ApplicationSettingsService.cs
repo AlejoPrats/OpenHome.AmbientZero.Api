@@ -1,10 +1,8 @@
 ﻿using AmbientZero.Data.Constants;
-using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
 using AmbientZero.Data.Transactions;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
-using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Models.Request;
 using AmbientZero.Service.Models.Result;
 using Microsoft.Extensions.Logging;

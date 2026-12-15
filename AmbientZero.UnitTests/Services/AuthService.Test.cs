@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using NSubstitute;
 using System.IdentityModel.Tokens.Jwt;
-using Xunit;
 
 namespace AmbientZero.Service.Tests.Services;
 

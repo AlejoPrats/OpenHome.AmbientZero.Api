@@ -1,5 +1,4 @@
-﻿using AmbientZero.Data;
-using AmbientZero.Data.Constants;
+﻿using AmbientZero.Data.Constants;
 using AmbientZero.Data.Entities;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
@@ -101,7 +100,7 @@ public sealed class TestDataBuilder
             DeviceId = deviceId ?? Guid.NewGuid().ToString(),
             Temperature = temperature,
             ADCReading = adcReading!.Value,
-            Version = version,
+            Version = version!,
             IsSignaling = isSignaling!.Value
         };
 

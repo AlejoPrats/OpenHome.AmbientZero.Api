@@ -4,8 +4,6 @@ using AmbientZero.Service.Models.Result;
 using AmbientZero.Tests.Integration.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
-using System.Net.Http.Json;
-using Xunit;
 
 namespace AmbientZero.Tests.Integration.Scenarios;
 

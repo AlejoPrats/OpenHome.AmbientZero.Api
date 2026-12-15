@@ -1,8 +1,6 @@
-﻿using System.Net.Http.Headers;
-using System.Net.Http.Json;
-using AmbientZero.Service.Models.Request;
+﻿using AmbientZero.Service.Models.Request;
 using AmbientZero.Service.Models.Result;
-using Xunit;
+using System.Net.Http.Headers;
 
 namespace AmbientZero.Tests.Integration.Infrastructure;
 

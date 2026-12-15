@@ -1,5 +1,4 @@
-﻿using AmbientZero.Data.Repositories;
-using AmbientZero.Service.Interfaces;
+﻿using AmbientZero.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AmbientZero.Api.Controllers

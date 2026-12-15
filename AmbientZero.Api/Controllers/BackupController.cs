@@ -1,8 +1,5 @@
-﻿using AmbientZero.Api.Extensions;
-using AmbientZero.Service.Interfaces;
-using Microsoft.AspNetCore.Http.HttpResults;
+﻿using AmbientZero.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using System.Net.Mime;
 
 namespace AmbientZero.Api.Controllers
 {

@@ -1,5 +1,4 @@
-﻿using AmbientZero.Data.Constants;
-using AmbientZero.Service.Constants;
+﻿using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 

@@ -223,11 +223,11 @@ namespace AmbientZero.Service.Services
                         int processedRowsCount = 0;
                         var sql = backupFileProcessing.ReadNextBlock();
                         _backupRepository.ExecuteSqlRaw(sql!);
-                        
-                        processedRowsCount += processedRowsCount < backupFileProcessing.Metadata.TemperatureLogsExported 
+
+                        processedRowsCount += processedRowsCount < backupFileProcessing.Metadata.TemperatureLogsExported
                         ? _pageSize
-                        : (backupFileProcessing.Metadata.TemperatureLogsExported - processedRowsCount );
-                        
+                        : (backupFileProcessing.Metadata.TemperatureLogsExported - processedRowsCount);
+
                         processProgress.Messages[TemporalJsonMessageKeys.ProcessedRows] = processedRowsCount.ToString();
                         _temporalJsonService.UpdateState(processProgress);
                         _temporalJsonService.SaveBackground();

@@ -1,11 +1,6 @@
 ﻿using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Data.Repositories
 {
@@ -14,7 +9,7 @@ namespace AmbientZero.Data.Repositories
         private readonly AmbientZeroContext _ambientZeroContext;
         public ApplicationVersionRepository(AmbientZeroContext ambientZeroContext)
         {
-            _ambientZeroContext = ambientZeroContext ?? throw new ArgumentNullException(nameof(ambientZeroContext)); 
+            _ambientZeroContext = ambientZeroContext ?? throw new ArgumentNullException(nameof(ambientZeroContext));
         }
 
         public IEnumerable<ApplicationVersion> GetApplicationVersions()
@@ -27,7 +22,7 @@ namespace AmbientZero.Data.Repositories
             _ambientZeroContext
                 .ApplicationVersions
                 .Where(x => x.ModuleName == version.ModuleName)
-                .ExecuteUpdate(x => 
+                .ExecuteUpdate(x =>
                 x.SetProperty(av => av.RemoteVersion, version.RemoteVersion)
                 .SetProperty(av => av.LastUpdatedOn, version.LastUpdatedOn));
         }

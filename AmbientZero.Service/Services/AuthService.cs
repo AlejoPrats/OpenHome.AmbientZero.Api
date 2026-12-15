@@ -1,17 +1,12 @@
 ﻿using AmbientZero.Data.Interfaces;
-using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models.Options;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
 using System.Security.Claims;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Service.Services
 {
@@ -40,7 +35,7 @@ namespace AmbientZero.Service.Services
                 {
                     var claims = new List<Claim> {
                         new Claim("userId", user.Id.ToString()),
-                        new Claim("userName", user.Username) 
+                        new Claim("userName", user.Username)
                     };
 
                     var jwtToken = new JwtSecurityToken(claims: claims, notBefore: DateTime.UtcNow, expires: DateTime.UtcNow.AddHours(2),

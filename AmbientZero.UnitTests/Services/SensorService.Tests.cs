@@ -1,6 +1,5 @@
 ﻿using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
-using AmbientZero.Data.Repositories;
 using AmbientZero.Data.Transactions;
 using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Models.Request;

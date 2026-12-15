@@ -1,5 +1,4 @@
-﻿using AmbientZero.Data.Entities;
-using AmbientZero.Service;
+﻿using AmbientZero.Service;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Modules;
 using AmbientZero.Service.Services;
@@ -29,7 +28,7 @@ namespace AmbientZero.Api.Extensions
 
             services.AddTransient<IBashScriptsService, BashScriptsService>();
             services.AddTransient<ITimeZoneService, TimeZoneService>();
-            services.AddTransient(typeof(ITemporalJsonService<>),typeof(TemporalJsonService<>));
+            services.AddTransient(typeof(ITemporalJsonService<>), typeof(TemporalJsonService<>));
 
             ///////////////
             /// Modules ///

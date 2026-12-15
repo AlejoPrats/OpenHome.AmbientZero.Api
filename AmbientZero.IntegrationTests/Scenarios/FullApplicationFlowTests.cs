@@ -4,8 +4,6 @@ using AmbientZero.Service.Models.Result;
 using AmbientZero.Tests.Integration.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
-using Xunit;
 
 namespace AmbientZero.Tests.Integration.Scenarios;
 
@@ -85,8 +83,8 @@ public class FullApplicationFlowTests : IntegrationTestBase, IAsyncLifetime
         var sensor = Assert.Single(sensors!);
         Assert.Equal(deviceResult.DeviceId, sensor.DeviceId);
         Assert.Equal(30000, sensor.RawADCReading);
-        Assert.Equal(71, sensor.BatteryPercentage);           
-        Assert.Equal(71.6f, sensor.LastReadingValue!.Value, precision: 3); 
+        Assert.Equal(71, sensor.BatteryPercentage);
+        Assert.Equal(71.6f, sensor.LastReadingValue!.Value, precision: 3);
 
         // 5. Admin renames the sensor
         (await Client.PatchAsJsonAsync("/Sensor/UpdateSensorName",
@@ -100,7 +98,7 @@ public class FullApplicationFlowTests : IntegrationTestBase, IAsyncLifetime
         var measurement = Assert.Single(chart!.Measurements);
         Assert.Equal(deviceResult.DeviceId, measurement.DeviceId);
         Assert.Equal("Living Room", measurement.SensorVirtualName);
-        Assert.Single(measurement.TemperatureReadings);
-        Assert.Equal(22f, measurement.TemperatureReadings.First().Temperature);
+        Assert.Single(measurement.TemperatureReadings!);
+        Assert.Equal(22f, measurement.TemperatureReadings!.First().Temperature);
     }
 }

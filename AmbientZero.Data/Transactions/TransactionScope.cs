@@ -1,11 +1,4 @@
-﻿using AmbientZero.Data.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace AmbientZero.Data.Transactions
+﻿namespace AmbientZero.Data.Transactions
 {
     public class TransactionScope : ITransactionScope
     {
@@ -16,18 +9,18 @@ namespace AmbientZero.Data.Transactions
             _ambientZeroContext = ambientZeroContext ?? throw new ArgumentNullException(nameof(ambientZeroContext));
         }
 
-        public void Execute(Action action) 
+        public void Execute(Action action)
         {
             using var transaction = _ambientZeroContext.Database.BeginTransaction();
 
-            try 
+            try
             {
                 action();
                 _ambientZeroContext.SaveChanges();
                 transaction.Commit();
             }
-            catch 
-            { 
+            catch
+            {
                 transaction.Rollback();
                 throw;
             }

@@ -3,16 +3,9 @@ using AmbientZero.Data.Interfaces;
 using AmbientZero.Data.Transactions;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
-using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Models.Request;
 using AmbientZero.Service.Models.Response;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Service.Services
 {

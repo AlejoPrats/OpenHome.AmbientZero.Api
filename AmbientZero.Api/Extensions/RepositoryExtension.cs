@@ -20,7 +20,7 @@ namespace AmbientZero.Api.Extensions
             //////////////////
             /// Repo Tools ///
             //////////////////
-            
+
             services.AddScoped<ITransactionScope, TransactionScope>();
             services.AddSingleton<IDatabaseInfrastructure, DatabaseInfrastructure>();
         }

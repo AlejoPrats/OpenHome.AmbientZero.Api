@@ -1,8 +1,5 @@
-﻿using AmbientZero.Service.Constants;
-using AmbientZero.Service.Models.Request;
-using AmbientZero.Service.Models.Result;
+﻿using AmbientZero.Service.Models.Request;
 using AmbientZero.Tests.Integration.Infrastructure;
-using Xunit;
 
 namespace AmbientZero.Tests.Integration.Features.Sensors;
 

@@ -1,7 +1,5 @@
 ﻿using AmbientZero.Service.Interfaces;
-using AmbientZero.Service.Services;
 using Coravel.Invocable;
-using System.Diagnostics;
 
 namespace AmbientZero.Api.ScheduledTasks
 {

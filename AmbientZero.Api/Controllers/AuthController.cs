@@ -1,10 +1,7 @@
-﻿using AmbientZero.Data.Entities;
-using AmbientZero.Service.Interfaces;
+﻿using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models.Request;
 using AmbientZero.Service.Models.Result;
-using AmbientZero.Service.Services;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
@@ -35,7 +32,7 @@ namespace AmbientZero.Api.Controllers
                 return NotFound();
             }
             else
-            { 
+            {
                 return Ok(result);
             }
         }

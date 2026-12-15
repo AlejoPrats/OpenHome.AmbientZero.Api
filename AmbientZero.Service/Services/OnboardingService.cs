@@ -1,14 +1,8 @@
 ﻿using AmbientZero.Data.Constants;
-using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
 using AmbientZero.Data.Transactions;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models.Response;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Service.Services
 {

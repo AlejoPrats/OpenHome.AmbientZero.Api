@@ -1,11 +1,4 @@
-﻿using AmbientZero.Data.Entities;
-using AmbientZero.Service.Models.Result;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AmbientZero.Service.Models.Result;
 
 namespace AmbientZero.Service.Models
 {
@@ -14,6 +7,6 @@ namespace AmbientZero.Service.Models
         public List<SensorInformationResult> Sensors { get; set; }
         public List<DeviceMeasurementResult> MeasurementLogs { get; set; }
         public List<SensorSettingResult> SensorSettings { get; set; }
-        public IReadOnlyDictionary<string,string> MigrationIds { get; set; }
+        public IReadOnlyDictionary<string, string> MigrationIds { get; set; }
     }
 }

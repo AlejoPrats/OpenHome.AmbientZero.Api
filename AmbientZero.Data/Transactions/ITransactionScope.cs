@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace AmbientZero.Data.Transactions
+﻿namespace AmbientZero.Data.Transactions
 {
     public interface ITransactionScope
     {

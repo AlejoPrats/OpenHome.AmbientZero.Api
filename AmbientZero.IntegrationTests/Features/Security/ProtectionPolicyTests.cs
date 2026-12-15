@@ -1,8 +1,6 @@
-﻿using SecurityLevel = AmbientZero.Service.Constants.Security;
-using AmbientZero.Tests.Integration.Infrastructure;
+﻿using AmbientZero.Tests.Integration.Infrastructure;
 using System.Net;
-using System.Net.Http.Json;
-using Xunit;
+using SecurityLevel = AmbientZero.Service.Constants.Security;
 
 namespace AmbientZero.Tests.Integration.Features.Security
 {

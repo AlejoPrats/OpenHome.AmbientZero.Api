@@ -3,13 +3,10 @@ using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
-using AmbientZero.Service.Models;
 using AmbientZero.Service.Models.Options;
-using AmbientZero.Service.Models.Response;
 using AmbientZero.Service.Services;
 using Microsoft.Extensions.Options;
 using NSubstitute;
-using Xunit;
 
 namespace AmbientZero.Tests.Unit.Services;
 

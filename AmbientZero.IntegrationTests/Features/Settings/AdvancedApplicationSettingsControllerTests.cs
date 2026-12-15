@@ -3,12 +3,10 @@ using AmbientZero.Service.Models.Response;
 using AmbientZero.Tests.Integration.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
-using System.Net.Http.Json;
-using Xunit;
 
 namespace AmbientZero.Tests.Integration.Features.Settings;
 
-public class AdvancedApplicationSettingsControllerTests : IntegrationTestBase,  IAsyncLifetime
+public class AdvancedApplicationSettingsControllerTests : IntegrationTestBase, IAsyncLifetime
 {
     public AdvancedApplicationSettingsControllerTests(CustomWebApplicationFactory factory) : base(factory) { }
 
@@ -45,7 +43,7 @@ public class AdvancedApplicationSettingsControllerTests : IntegrationTestBase,  
         Assert.NotNull(result!.AccessPointSettings);
         Assert.Equal("AmbientZero", result.AccessPointSettings.AccessPointName);
         Assert.Equal(6, result.AccessPointSettings.AccessPointChannel);
-        Assert.Equal(0, (int)result.AccessPointSettings.AccessPointSecurity); // Open
+        Assert.Equal(0, (int)result.AccessPointSettings.AccessPointSecurity);
 
         Assert.NotNull(result.GeneralSettings);
         Assert.True(result.GeneralSettings.CheckForUpdatesEnabled);
@@ -54,7 +52,7 @@ public class AdvancedApplicationSettingsControllerTests : IntegrationTestBase,  
         Assert.Equal(14915, result.GeneralSettings.MinBatteryValue);
 
         Assert.NotNull(result.ApplicationSecurity);
-        Assert.Equal(1, (int)result.ApplicationSecurity.ApplicationSecurity); // Settings
+        Assert.Equal(1, (int)result.ApplicationSecurity.ApplicationSecurity);
         Assert.Equal("devpass", result.ApplicationSecurity.SshPassword);
     }
 

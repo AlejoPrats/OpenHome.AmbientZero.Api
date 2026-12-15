@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text;
 
 namespace AmbientZero.Data.Backup.ScriptGenerators
 {
@@ -32,7 +28,7 @@ namespace AmbientZero.Data.Backup.ScriptGenerators
             var colorParsed = string.IsNullOrEmpty(color) ? "NULL" : $"'{color}'";
             var parsedDisableEndTime = disableEndTime.HasValue ? disableEndTime.Value.ToString("HH:mm:ss") : "NULL";
             var parsedDisableStartTime = disableStartTime.HasValue ? disableStartTime.Value.ToString("HH:mm:ss") : "NULL";
-            
+
             _sb.Append($"('{deviceId}',{parsedIsLightEnabled},{parsedIsScheduled},{colorParsed},'{disableStartTime}','{disableEndTime}')");
 
             if (activeRow == _totalRows)

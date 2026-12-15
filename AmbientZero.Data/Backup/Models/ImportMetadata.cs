@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace AmbientZero.Data.Backup.Models
+﻿namespace AmbientZero.Data.Backup.Models
 {
     public class ImportMetadata
     {

@@ -1,11 +1,7 @@
-﻿using AmbientZero.Data.Constants;
-using AmbientZero.Service.Models.Request;
+﻿using AmbientZero.Service.Models.Request;
 using AmbientZero.Service.Models.Result;
 using AmbientZero.Tests.Integration.Infrastructure;
 using Microsoft.EntityFrameworkCore;
-using System.Net;
-using System.Net.Http.Json;
-using Xunit;
 
 namespace AmbientZero.Tests.Integration.Features.Temperature;
 
@@ -109,8 +105,8 @@ public class AmbientTemperatureControllerTests : IntegrationTestBase, IAsyncLife
         Assert.Equal(deviceId, measurement.DeviceId);
         Assert.Equal("Living Room", measurement.SensorVirtualName);
         Assert.Null(measurement.Color);
-        Assert.Single(measurement.TemperatureReadings);
-        Assert.Equal(22.5f, measurement.TemperatureReadings.First().Temperature);
+        Assert.Single(measurement.TemperatureReadings!);
+        Assert.Equal(22.5f, measurement.TemperatureReadings!.First().Temperature);
 
         // limitValuesDiferential = 0.2f in MeasurmentService
         Assert.Equal(22.5f - 0.2f, chart.MinTemperature, precision: 4);
@@ -135,7 +131,7 @@ public class AmbientTemperatureControllerTests : IntegrationTestBase, IAsyncLife
         var chart = await response.Content.ReadFromJsonAsync<ChartResult>();
         Assert.NotNull(chart);
         var measurement = Assert.Single(chart!.Measurements);
-        var reading = Assert.Single(measurement.TemperatureReadings);
+        var reading = Assert.Single(measurement.TemperatureReadings!);
         Assert.Equal(18.0f, reading.Temperature);
     }
 }

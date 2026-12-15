@@ -6,7 +6,6 @@ using AmbientZero.Service.Models.Request;
 using AmbientZero.Service.Services;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
-using Xunit;
 
 namespace AmbientZero.Service.Tests.Services;
 

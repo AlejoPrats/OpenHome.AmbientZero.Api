@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace AmbientZero.Service.Models.Response.Export
+﻿namespace AmbientZero.Service.Models.Response.Export
 {
     internal sealed class IdSwitchboard
     {

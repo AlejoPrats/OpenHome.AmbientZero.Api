@@ -1,7 +1,5 @@
 ﻿using AmbientZero.Service.Models.Response;
 using AmbientZero.Tests.Integration.Infrastructure;
-using System.Net.Http.Json;
-using Xunit;
 
 namespace AmbientZero.Tests.Integration.Features.Versioning;
 

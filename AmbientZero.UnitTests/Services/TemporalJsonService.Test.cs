@@ -1,11 +1,9 @@
-﻿using AmbientZero.Service.Interfaces;
-using AmbientZero.Service.Models.Options;
+﻿using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Services;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NSubstitute;
 using System.Text.Json;
-using Xunit;
 
 namespace AmbientZero.Tests.Unit.Services;
 

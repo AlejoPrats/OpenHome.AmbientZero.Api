@@ -1,17 +1,7 @@
 ﻿using AmbientZero.Data;
-using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models.Options;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Service.Modules
 {
@@ -40,11 +30,11 @@ namespace AmbientZero.Service.Modules
         }
 
         public void GenerateBackup(IServiceProvider provider)
-        { 
+        {
             _executionModeService.GenerateBackup(provider);
         }
 
-        public void ImportBackup(IServiceProvider provider) 
+        public void ImportBackup(IServiceProvider provider)
         {
             _executionModeService.ImportBackup(provider);
         }

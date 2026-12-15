@@ -1,5 +1,4 @@
 ﻿using AmbientZero.Data.Constants;
-using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
@@ -7,14 +6,8 @@ using AmbientZero.Service.Models;
 using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Models.Response;
 using AmbientZero.Service.Models.Result;
-using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.Options;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Service.Services
 {

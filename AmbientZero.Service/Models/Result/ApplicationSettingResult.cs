@@ -1,6 +1,4 @@
-﻿using System.Text.Json.Serialization;
-
-namespace AmbientZero.Service.Models.Result
+﻿namespace AmbientZero.Service.Models.Result
 {
     public class ApplicationSettingResult
     {

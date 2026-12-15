@@ -1,11 +1,6 @@
 ﻿using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Data.Repositories
 {
@@ -19,7 +14,7 @@ namespace AmbientZero.Data.Repositories
         }
 
         public IEnumerable<DeviceInformation>? GetDevicesInformation()
-        { 
+        {
             return _ambientZeroContext
                 .Devices
                 .Include(s => s.Settings)

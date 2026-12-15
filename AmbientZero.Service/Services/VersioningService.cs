@@ -1,5 +1,4 @@
-﻿using AmbientZero.Data;
-using AmbientZero.Data.Constants;
+﻿using AmbientZero.Data.Constants;
 using AmbientZero.Data.Interfaces;
 using AmbientZero.Data.Transactions;
 using AmbientZero.Service.Interfaces;
@@ -8,7 +7,6 @@ using AmbientZero.Service.Models.Request;
 using AmbientZero.Service.Models.Response;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
-using System.Net.Http.Json;
 using System.Text.Json;
 
 namespace AmbientZero.Service.Services

@@ -1,17 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AmbientZero.Data
 {
     public class DatabaseInfrastructure : IDatabaseInfrastructure
     {
-        public DatabaseInfrastructure() {}
+        public DatabaseInfrastructure() { }
 
         public void Register(IServiceCollection services, string connectionString)
         {

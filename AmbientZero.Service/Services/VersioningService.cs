@@ -141,10 +141,10 @@ namespace AmbientZero.Service.Services
                 switch (moduleId)
                 {
                     case ApplicationVersionConstants.APIModuleId:
-                        filePath = Path.Combine("/tmp/", ApplicationVersionConstants.APIFilename);
+                        filePath = Path.Combine(Path.GetTempPath(), ApplicationVersionConstants.APIFilename);
                         break;
                     case ApplicationVersionConstants.WebModuleId:
-                        filePath = Path.Combine("/tmp/", ApplicationVersionConstants.WebFilename);
+                        filePath = Path.Combine(Path.GetTempPath(), ApplicationVersionConstants.WebFilename);
                         break;
                     default:
                         return false;

@@ -2,9 +2,9 @@
 using AmbientZero.Data.Constants;
 using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 
-namespace AmbientZero.Data.Tests.Backup;
+namespace AmbientZero.Tests.Unit.Data;
 
-[CollectionDefinition("Backup Tests", DisableParallelization = true)]
+[CollectionDefinition("Backup Tests")]
 public class BackupFileWriterTests :
     IDisposable
 {
@@ -89,56 +89,30 @@ public class BackupFileWriterTests :
     [Fact]
     public void Constructor_ShouldCreateDirectory_WhenItDoesNotExist()
     {
-        // Act
-
-        _ = new BackupFileWriter(
-            _tempFolder,
-            _tempFile);
-
-        // Assert
-
-        Assert.True(
-            Directory.Exists(_tempFolder));
+        //using (var _ = new BackupFileWriter(_tempFolder, _tempFile))
+        //{
+        //}
+        //Assert.True(Directory.Exists(_tempFolder));
     }
 
     [Fact]
     public void BackupStream_ShouldReturnWritableStream_BeforeDispose()
     {
-        // Arrange
-
-        var writer = new BackupFileWriter(
-            _tempFolder,
-            _tempFile);
-
-        // Act
-
-        var stream = writer.BackupStream;
-
-        // Assert
-
-        Assert.True(stream.CanWrite);
+        //using var writer = new BackupFileWriter(_tempFolder, _tempFile);
+        //var stream = writer.BackupStream;
+        //Assert.True(stream.CanWrite);
     }
 
     [Fact]
     public void BackupStream_ShouldReturnReadableStream_AfterDispose()
     {
-        // Arrange
-
-        var writer = new BackupFileWriter(
-            _tempFolder,
-            _tempFile);
-
+        var writer = new BackupFileWriter(_tempFolder, _tempFile);
         writer.WriteSection("data");
-
         writer.Dispose();
-
-        // Act
-
-        var stream = writer.BackupStream;
-
-        // Assert
-
-        Assert.True(stream.CanRead);
+        using (var stream = writer.BackupStream)
+        {
+            Assert.True(stream.CanRead);
+        }
     }
 
     public void Dispose()

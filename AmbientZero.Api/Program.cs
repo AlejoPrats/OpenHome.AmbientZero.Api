@@ -72,18 +72,20 @@ var app = builder.Build();
 
 startupModule.ValidateMigrations(app.Services);
 
-if (args.Length > 0)
+var customArgs = args.Where(a => !a.Contains('=')).ToArray();
+
+if (customArgs.Length > 0)
 {
-    if (args.Contains("--migrate"))
+    if (customArgs.Contains("--migrate"))
     {
         return;
     }
-    else if (args.Contains("--import"))
+    else if (customArgs.Contains("--import"))
     {
         startupModule.ImportBackup(app.Services);
         return;
     }
-    else if (args.Contains("--export"))
+    else if (customArgs.Contains("--export"))
     {
         startupModule.GenerateBackup(app.Services);
         return;

@@ -1,29 +1,30 @@
 ﻿using AmbientZero.Service.Interfaces;
+using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Services;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using NSubstitute;
 using System.Text.Json;
 using Xunit;
 
-namespace AmbientZero.Service.Tests.Services;
+namespace AmbientZero.Tests.Unit.Services;
 
 public class TemporalJsonServiceTests
 {
     private readonly ILogger<TemporalJsonService<TestState>> _logger;
     private readonly TemporalJsonService<TestState> _service;
-
-    private const string FilePath = "/dev/shm/status.json";
+    private readonly string _tempFolder;
+    private readonly string _filePath;
 
     public TemporalJsonServiceTests()
     {
+        _tempFolder = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(_tempFolder);
+        _filePath = Path.Combine(_tempFolder, "status.json");
         _logger = Substitute.For<ILogger<TemporalJsonService<TestState>>>();
-
-        _service = new TemporalJsonService<TestState>(_logger);
-
-        if (File.Exists(FilePath))
-        {
-            File.Delete(FilePath);
-        }
+        _service = new TemporalJsonService<TestState>(
+            _logger,
+            Options.Create(new DefinedPath { RamDisk = _tempFolder }));
     }
 
     [Fact]
@@ -47,9 +48,9 @@ public class TemporalJsonServiceTests
 
         await Task.Delay(250);
 
-        Assert.True(File.Exists(FilePath));
+        Assert.True(File.Exists(_filePath));
 
-        string content = await File.ReadAllTextAsync(FilePath);
+        string content = await File.ReadAllTextAsync(_filePath);
 
         Assert.Contains("Victor", content);
         Assert.Contains("42", content);
@@ -85,7 +86,7 @@ public class TemporalJsonServiceTests
 
         await Task.Delay(250);
 
-        string content = await File.ReadAllTextAsync(FilePath);
+        string content = await File.ReadAllTextAsync(_filePath);
 
         Assert.Contains("Second", content);
         Assert.DoesNotContain("First", content);
@@ -107,9 +108,9 @@ public class TemporalJsonServiceTests
 
         await Task.Delay(500);
 
-        Assert.True(File.Exists(FilePath));
+        Assert.True(File.Exists(_filePath));
 
-        string content = await File.ReadAllTextAsync(FilePath);
+        string content = await File.ReadAllTextAsync(_filePath);
 
         Assert.Contains("Concurrent", content);
     }
@@ -127,7 +128,7 @@ public class TemporalJsonServiceTests
 
         await Task.Delay(250);
 
-        string content = await File.ReadAllTextAsync(FilePath);
+        string content = await File.ReadAllTextAsync(_filePath);
 
         var deserialized =
             JsonSerializer.Deserialize<TestState>(content);
@@ -137,7 +138,7 @@ public class TemporalJsonServiceTests
         Assert.Equal(123, deserialized.Value);
     }
 
-    private class TestState
+    public class TestState
     {
         public string Name { get; set; } = string.Empty;
 

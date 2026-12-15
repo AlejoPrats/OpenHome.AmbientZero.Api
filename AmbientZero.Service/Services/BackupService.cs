@@ -166,6 +166,7 @@ namespace AmbientZero.Service.Services
             }
             catch (Exception ex)
             {
+                _logger.LogError(ex, "Error While Trying To Get Filestream From Backup");
                 return null;
             }
         }
@@ -181,7 +182,7 @@ namespace AmbientZero.Service.Services
 
                 string filePath = Path.Combine(BackupSettings.UploadBackupPath, BackupSettings.ImportedBackupFileName);
 
-                using (var stream = new FileStream(filePath, FileMode.Create))
+                using (FileStream stream = new FileStream(filePath, FileMode.Create))
                 {
                     await file.CopyToAsync(stream);
                 }
@@ -190,6 +191,7 @@ namespace AmbientZero.Service.Services
             }
             catch (Exception ex)
             {
+                _logger.LogError(ex, "Error trying to upload BackupFile to server");
                 return false;
             }
         }

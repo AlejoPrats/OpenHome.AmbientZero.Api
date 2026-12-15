@@ -1,5 +1,7 @@
 ﻿using AmbientZero.Service.Interfaces;
+using AmbientZero.Service.Models.Options;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,13 +21,11 @@ namespace AmbientZero.Service.Services
 
         private string _currentSnapshot;
 
-        public TemporalJsonService(ILogger<TemporalJsonService<T>> logger)
+        public TemporalJsonService(ILogger<TemporalJsonService<T>> logger, IOptions<DefinedPath> definedPath)
         {
             _logger = logger;
-
-            const string baseDirectory = "/dev/shm";
-            string fileName = "status";
-
+            var baseDirectory = definedPath?.Value?.RamDisk ?? "/dev/shm";
+            const string fileName = "status";
             _activeFilePath = Path.Combine(baseDirectory, $"{fileName}.json");
             _tempFilePath = Path.Combine(baseDirectory, $"{fileName}.json.tmp");
         }

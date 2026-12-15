@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Xunit;
 
-namespace AmbientZero.Service.Tests.Services;
+namespace AmbientZero.Tests.Unit.Services;
 
 public class VersioningServiceTests
 {

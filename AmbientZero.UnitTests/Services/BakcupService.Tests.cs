@@ -169,13 +169,13 @@ public class BackupServiceTests
     {
         CreateImportFile();
 
+        _backupRepository
+            .When(x => x.ExecuteSqlRaw(Arg.Any<string>()))
+            .Do(_ => throw new Exception("SQL execution failed"));
+
         _transactionScope
-        .When(x => x.Execute(Arg.Any<Action>()))
-        .Do(callInfo =>
-        {
-            var action = callInfo.Arg<Action>();
-            action();
-        });
+            .When(x => x.Execute(Arg.Any<Action>()))
+            .Do(callInfo => callInfo.Arg<Action>()());
 
         var result = _sut.ImportBackupFile();
 

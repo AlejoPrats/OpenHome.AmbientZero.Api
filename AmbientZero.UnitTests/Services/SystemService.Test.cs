@@ -4,18 +4,22 @@ using AmbientZero.Data.Interfaces;
 using AmbientZero.Service.Constants;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models;
+using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Models.Response;
 using AmbientZero.Service.Services;
+using Microsoft.Extensions.Options;
 using NSubstitute;
 using Xunit;
 
-namespace AmbientZero.Service.Tests.Services;
+namespace AmbientZero.Tests.Unit.Services;
 
 public class SystemServiceTests
 {
     private readonly IMeasurmentLogRepository _measurmentLogRepository;
     private readonly IApplicationSettingRepository _applicationSettingRepository;
     private readonly IBashScriptsService _bashScriptsService;
+    private readonly IOptions<DefinedPath> _definedPath;
+    private readonly IOptions<Filenames> _filenames;
 
     private readonly SystemService _service;
 
@@ -24,11 +28,21 @@ public class SystemServiceTests
         _measurmentLogRepository = Substitute.For<IMeasurmentLogRepository>();
         _applicationSettingRepository = Substitute.For<IApplicationSettingRepository>();
         _bashScriptsService = Substitute.For<IBashScriptsService>();
+        _definedPath = Options.Create(new DefinedPath
+        {
+            RamDisk = Path.Combine(Path.GetTempPath(), "ambientzero-unit")
+        });
+        _filenames = Options.Create(new Filenames
+        {
+            Timezones = "timezones.json"
+        });
 
         _service = new SystemService(
             _measurmentLogRepository,
             _applicationSettingRepository,
-            _bashScriptsService);
+            _bashScriptsService,
+            _definedPath,
+            _filenames);
     }
 
     [Fact]
@@ -38,7 +52,9 @@ public class SystemServiceTests
             new SystemService(
                 null!,
                 _applicationSettingRepository,
-                _bashScriptsService));
+                _bashScriptsService,
+                _definedPath,
+                _filenames));
     }
 
     [Fact]
@@ -48,7 +64,9 @@ public class SystemServiceTests
             new SystemService(
                 _measurmentLogRepository,
                 null!,
-                _bashScriptsService));
+                _bashScriptsService,
+                _definedPath,
+                _filenames));
     }
 
     [Fact]
@@ -58,7 +76,9 @@ public class SystemServiceTests
             new SystemService(
                 _measurmentLogRepository,
                 _applicationSettingRepository,
-                null!));
+                null!,
+                _definedPath,
+                _filenames));
     }
 
     [Fact]

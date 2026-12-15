@@ -22,3 +22,5 @@ AmbientZero.Api/ambientZero.db-wal
 .idea/
 AmbientZero.UnitTests/bin/
 AmbientZero.UnitTests/obj/
+AmbientZero.IntegrationTests/bin/
+AmbientZero.IntegrationTests/obj/

@@ -36,7 +36,7 @@ public class SensorControllerTests : IntegrationTestBase, IAsyncLifetime
         Assert.Equal(71, sensor.BatteryPercentage);
         Assert.False(sensor.IsMigrated);
         Assert.Equal(72.5f, sensor.LastReadingValue!.Value, precision: 3);
-        Assert.Null(sensor.TemperatureTendency);
+        Assert.Equal(Service.Enums.TemperatureTendency.NoData, sensor.TemperatureTendency);
         Assert.NotNull(sensor.SensorSetting);
         Assert.True(sensor.SensorSetting.IsLightEnabled);
         Assert.False(sensor.SensorSetting.IsScheduled);
@@ -47,14 +47,17 @@ public class SensorControllerTests : IntegrationTestBase, IAsyncLifetime
     {
         var deviceId = Guid.NewGuid().ToString();
         Builder.CreateDeviceThroughPipeline(deviceId: deviceId, temperature: 20f);
-        await Builder.AddMeasurementAtDateAsync(deviceId, 20f, DateTime.UtcNow.AddMinutes(-10));
+        await Builder.AddMeasurementAtDateAsync(deviceId, 21f, DateTime.UtcNow.AddMinutes(-40));
+        await Builder.AddMeasurementAtDateAsync(deviceId, 22f, DateTime.UtcNow.AddMinutes(-30));
+        await Builder.AddMeasurementAtDateAsync(deviceId, 23f, DateTime.UtcNow.AddMinutes(-20));
+        await Builder.AddMeasurementAtDateAsync(deviceId, 24f, DateTime.UtcNow.AddMinutes(-10));
         await Builder.AddMeasurementAtDateAsync(deviceId, 25f, DateTime.UtcNow);
 
         await AuthenticateAsAdminAsync();
 
         var sensors = await Client.GetFromJsonAsync<List<SensorInformationResult>>("/Sensor/GetSensorData");
         var sensor = Assert.Single(sensors!);
-        Assert.Equal("Rising", sensor.TemperatureTendency);
+        Assert.Equal(Service.Enums.TemperatureTendency.Rising, sensor.TemperatureTendency);
     }
 
     [Fact]

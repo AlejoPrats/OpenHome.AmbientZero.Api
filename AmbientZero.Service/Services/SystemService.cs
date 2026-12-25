@@ -1,6 +1,6 @@
 ﻿using AmbientZero.Data.Constants;
 using AmbientZero.Data.Interfaces;
-using AmbientZero.Service.Constants;
+using AmbientZero.Service.Enums;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models;
 using AmbientZero.Service.Models.Options;

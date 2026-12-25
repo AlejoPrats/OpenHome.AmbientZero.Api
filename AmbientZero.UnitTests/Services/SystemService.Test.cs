@@ -1,7 +1,7 @@
 ﻿using AmbientZero.Data.Constants;
 using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
-using AmbientZero.Service.Constants;
+using AmbientZero.Service.Enums;
 using AmbientZero.Service.Interfaces;
 using AmbientZero.Service.Models.Options;
 using AmbientZero.Service.Services;

@@ -1,4 +1,4 @@
-﻿using AmbientZero.Service.Constants;
+﻿using AmbientZero.Service.Enums;
 using AmbientZero.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 

@@ -1,6 +1,6 @@
 ﻿using AmbientZero.Tests.Integration.Infrastructure;
 using System.Net;
-using SecurityLevel = AmbientZero.Service.Constants.Security;
+using SecurityLevel = AmbientZero.Service.Enums.Security;
 
 namespace AmbientZero.Tests.Integration.Features.Security
 {

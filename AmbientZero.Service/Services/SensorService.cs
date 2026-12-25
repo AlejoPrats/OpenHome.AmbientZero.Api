@@ -2,9 +2,12 @@
 using AmbientZero.Data.Entities;
 using AmbientZero.Data.Interfaces;
 using AmbientZero.Data.Transactions;
-using AmbientZero.Service.Constants;
+using AmbientZero.Service.Enums;
+using AmbientZero.Service.Helpers;
 using AmbientZero.Service.Interfaces;
+using AmbientZero.Service.Mappers;
 using AmbientZero.Service.Models.Options;
+using AmbientZero.Service.Models.Records;
 using AmbientZero.Service.Models.Request;
 using AmbientZero.Service.Models.Result;
 using Microsoft.Extensions.Options;
@@ -18,21 +21,18 @@ namespace AmbientZero.Service.Services
         private readonly ISensorSettingRepository _sensorSettingRepository;
         private readonly IApplicationSettingRepository _applicationSettingRepository;
         private readonly ITransactionScope _transactionScope;
-        private readonly BatteryInfo _batteryInfo;
 
         public SensorService(IMeasurmentLogRepository measurmentLogRepository,
             IDeviceInformationRepository deviceInformationRepository,
             ISensorSettingRepository sensorSettingRepository,
             IApplicationSettingRepository applicationSettingRepository,
-            ITransactionScope transactionScope,
-            IOptions<BatteryInfo> batteryInfo)
+            ITransactionScope transactionScope)
         {
             _measurmentRepository = measurmentLogRepository ?? throw new ArgumentNullException(nameof(measurmentLogRepository));
             _deviceInformationRepository = deviceInformationRepository ?? throw new ArgumentNullException(nameof(deviceInformationRepository));
             _sensorSettingRepository = sensorSettingRepository ?? throw new ArgumentNullException(nameof(sensorSettingRepository));
             _applicationSettingRepository = applicationSettingRepository ?? throw new ArgumentNullException(nameof(applicationSettingRepository));
             _transactionScope = transactionScope ?? throw new ArgumentNullException(nameof(transactionScope));
-            _batteryInfo = batteryInfo?.Value ?? throw new ArgumentNullException(nameof(batteryInfo));
         }
 
         public IEnumerable<SensorInformationResult> GetSensorInformation()
@@ -69,19 +69,21 @@ namespace AmbientZero.Service.Services
             foreach (var sensor in sensors)
             {
                 var lastFiveResults = _measurmentRepository.GetLastFiveMeasurementsBySensor(sensor.DeviceId).OrderBy(x => x.Date);
+
                 sensor.LastReadingTime = GetTime(lastFiveResults.Last().Date, timeZoneId);
                 sensor.LastReadingValue = GetTemperature(lastFiveResults.Last().Temperature, temperatureFormat);
 
-                var sensorTemperatureDiffernce = lastFiveResults.First().Temperature - lastFiveResults.Last().Temperature;
+                sensor.TemperatureTendency = SensorStatusHelper.CalculateTendency(lastFiveResults);
+                var sensorStatusResult = SensorStatusHelper.EvaluateStatus(new SensorStatusInput
+                {
+                    LastReportAt = sensor.LastReadingTime,
+                    BatteryPercentage = sensor.BatteryPercentage!.Value,
+                    IsSignaling = sensor.IsSignaling!.Value
+                },
+                DateTimeOffset.UtcNow,
+                new SensorStatusThresholds());
 
-                if (sensorTemperatureDiffernce > 0)
-                {
-                    sensor.TemperatureTendency = "Descending";
-                }
-                else if (sensorTemperatureDiffernce < 0)
-                {
-                    sensor.TemperatureTendency = "Rising";
-                }
+                sensor.SensorStatus = SensorStatusMapper.ToSensorStatusResult(sensorStatusResult);
             }
 
             return sensors;
@@ -127,14 +129,18 @@ namespace AmbientZero.Service.Services
 
             var sensorTemperatureDiffernce = lastFiveResults.First().Temperature - lastFiveResults.Last().Temperature;
 
-            if (sensorTemperatureDiffernce > 0)
+            sensorResult.TemperatureTendency = SensorStatusHelper.CalculateTendency(lastFiveResults);
+            var sensorStatusResult = SensorStatusHelper.EvaluateStatus(new SensorStatusInput
             {
-                sensorResult.TemperatureTendency = "Descending";
-            }
-            else if (sensorTemperatureDiffernce < 0)
-            {
-                sensorResult.TemperatureTendency = "Rising";
-            }
+                LastReportAt = sensorResult.LastReadingTime,
+                BatteryPercentage = sensorResult.BatteryPercentage!.Value,
+                IsSignaling = sensorResult.IsSignaling!.Value
+            },
+            DateTimeOffset.UtcNow,
+            new SensorStatusThresholds()
+            );
+
+            sensorResult.SensorStatus = SensorStatusMapper.ToSensorStatusResult(sensorStatusResult);
 
             return sensorResult;
         }

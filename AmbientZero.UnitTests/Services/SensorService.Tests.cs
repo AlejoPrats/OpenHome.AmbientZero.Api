@@ -7,7 +7,7 @@ using AmbientZero.Service.Services;
 using Microsoft.Extensions.Options;
 using NSubstitute;
 
-namespace AmbientZero.Service.Tests.Services;
+namespace AmbientZero.Tests.Unit.Services;
 
 public class SensorServiceTests
 {
@@ -36,16 +36,12 @@ public class SensorServiceTests
         _transactionScope =
         Substitute.For<ITransactionScope>();
 
-        var batteryInfoOptions =
-        Options.Create(new BatteryInfo());
-
         _sut = new SensorService(
         _measurementRepository,
         _deviceInformationRepository,
         _sensorSettingRepository,
         _applicationSettingRepository,
-        _transactionScope,
-        batteryInfoOptions);
+        _transactionScope);
     }
 
     [Fact]

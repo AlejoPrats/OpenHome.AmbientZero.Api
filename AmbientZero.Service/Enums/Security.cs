@@ -1,4 +1,4 @@
-﻿namespace AmbientZero.Service.Constants
+﻿namespace AmbientZero.Service.Enums
 {
     public enum Security
     {

@@ -1,4 +1,4 @@
-﻿using AmbientZero.Service.Constants;
+﻿using AmbientZero.Service.Enums;
 
 namespace AmbientZero.Service.Models
 {

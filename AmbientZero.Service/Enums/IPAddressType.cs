@@ -1,0 +1,10 @@
+﻿namespace AmbientZero.Service.Enums
+{
+    public enum IPAddressType
+    {
+        IPv4 = 0,
+        IPv6 = 1,
+        IPv6IaNa = 2,
+        Unknown = 3
+    }
+}

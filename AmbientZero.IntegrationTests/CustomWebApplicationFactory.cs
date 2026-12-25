@@ -1,0 +1,49 @@
+﻿using AmbientZero.Data;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
+namespace AmbientZero.Tests.Integration.Infrastructure;
+
+public sealed class CustomWebApplicationFactory : WebApplicationFactory<Program>
+{
+    private const string ConnectionString = "Filename=ambientZero.db";
+
+    /// <summary>
+    /// JWT obtained once per factory instance so tests don't trip the
+    /// "LoginLimit" rate limiter (5 per 5 min, one "unknown" bucket per
+    /// factory since TestServer has no RemoteIpAddress).
+    /// </summary>
+    public string? CachedAdminToken { get; set; }
+
+    public AmbientZeroContext CreateDbContext()
+    {
+        var options = new DbContextOptionsBuilder<AmbientZeroContext>()
+            .UseSqlite(ConnectionString)
+            .Options;
+        return new AmbientZeroContext(options);
+    }
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseEnvironment("Testing");
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+        if (!disposing) return;
+
+        SqliteConnection.ClearAllPools();
+
+        TryDelete("ambientZero.db");
+        TryDelete("ambientZero.db-wal");
+        TryDelete("ambientZero.db-shm");
+    }
+
+    private static void TryDelete(string path)
+    {
+        try { if (File.Exists(path)) File.Delete(path); } catch { }
+    }
+}

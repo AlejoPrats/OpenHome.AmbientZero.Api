@@ -1,4 +1,4 @@
-﻿using AmbientZero.Service.Constants;
+﻿using AmbientZero.Service.Enums;
 using System.Text.Json.Serialization;
 
 namespace AmbientZero.Service.Models

@@ -1,0 +1,11 @@
+﻿using AmbientZero.Service.Enums;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace AmbientZero.Service.Models.Records
+{
+    public sealed record SensorStatusEvaluationResult(
+        SensorStatus Flags,
+        SensorPrimaryStatus Primary);
+}

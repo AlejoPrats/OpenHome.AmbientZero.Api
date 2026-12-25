@@ -1,5 +1,5 @@
-﻿using AmbientZero.Service.Interfaces;
-using AmbientZero.Service.Models.Result;
+﻿using AmbientZero.Service.Enums;
+using AmbientZero.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AmbientZero.Api.Controllers
@@ -9,21 +9,20 @@ namespace AmbientZero.Api.Controllers
     public class SystemController : ControllerBase
     {
         private readonly IDeviceInformationService _deviceInformationService;
-        public SystemController(IDeviceInformationService deviceInformationService)
+        private readonly ISystemService _systemService;
+        public SystemController(IDeviceInformationService deviceInformationService,
+            ISystemService systemService)
         {
-            _deviceInformationService = deviceInformationService;
+            _deviceInformationService = deviceInformationService ?? throw new ArgumentNullException(nameof(deviceInformationService));
+            _systemService = systemService ?? throw new ArgumentNullException(nameof(systemService));
         }
 
         [HttpGet]
         [Route("WhoAmI")]
-        public DeviceDescription DeviceDescription()
+        public async Task<IActionResult> DeviceDescription()
         {
-            return new DeviceDescription()
-            {
-                DeviceId = Guid.Parse("0f3da17e-91b7-4e3f-9c8a-43171cf4b007"),
-                DeviceName = "AmbientZero",
-                Ip = _deviceInformationService.GetDeviceIpAdress()
-            };
+            var result = await _systemService.GetDeviceInformation();
+            return Ok(result);
         }
 
         [HttpGet]
@@ -31,6 +30,65 @@ namespace AmbientZero.Api.Controllers
         public string DeviceLocation()
         {
             return _deviceInformationService.GetSSIDName();
+        }
+
+        [HttpGet]
+        [Route("GetTimeZones")]
+        public async Task<IActionResult> GetTimeZones()
+        {
+            var result = await _systemService.GetTimezones();
+
+            if (result is null)
+            {
+                return Problem();
+            }
+
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [Route("GetSystemInformation")]
+        public async Task<IActionResult> GetDeviceStatus()
+        {
+            var result = await _deviceInformationService.GetDeviceStatus();
+
+            if (result is null)
+            {
+                return Problem();
+            }
+
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [Route("RamCleanup")]
+        public async Task<IActionResult> RamCleanup(FreeRamMode freeRamMode)
+        {
+            int result = await _systemService.FreeRam(freeRamMode);
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [Route("ScanNetworkNoise")]
+        public async Task<IActionResult> ScanNetworkNoise()
+        {
+            var result = await _systemService.ScanWirelessNoise();
+
+            if (result is null)
+            {
+                return Problem();
+            }
+            else
+            {
+                return Ok(result);
+            }
+        }
+
+        [HttpGet]
+        [Route("Health")]
+        public IActionResult Health()
+        {
+            return Ok();
         }
     }
 }

@@ -9,5 +9,6 @@ namespace AmbientZero.Service.Models.Records
         BatteryStatus Battery,
         NetworkStatus Network,
         bool IsSignaling,
+        bool IsMigrated,
         SensorPrimaryStatus Severity);
 }

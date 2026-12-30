@@ -17,25 +17,43 @@ namespace AmbientZero.Service.Helpers
             var overdue = (now - input.LastReportAt!.Value) > t.OverdueAfter();
             flags |= overdue ? SensorStatus.Stale : SensorStatus.Reporting;
 
-            var pct = input.BatteryPercentage;
-            if (pct < t.CriticalBatteryPercentage) flags |= SensorStatus.CriticalBattery;
-            else if (pct < t.LowBatteryPercentage) flags |= SensorStatus.LowBattery;
+            var batteryPercentage = input.BatteryPercentage;
 
-            if (input.IsSignaling) flags |= SensorStatus.Signaling;
+            if (batteryPercentage < t.CriticalBatteryPercentage)
+            {
+                flags |= SensorStatus.CriticalBattery;
+            }
+            else if (batteryPercentage < t.LowBatteryPercentage)
+            {
+                flags |= SensorStatus.LowBattery;
+            }
 
-            if ((flags & SensorStatus.CriticalBattery) != 0 ||
+            if (input.IsSignaling)
+            {
+                flags |= SensorStatus.Signaling;
+            }
+
+            if (input.IsMigrated)
+            {
+                flags |= SensorStatus.Migrated;
+            }
+
+            if ((flags & SensorStatus.CriticalBattery) != 0 || 
                 ((flags & SensorStatus.LowBattery) != 0 && (flags & SensorStatus.Stale) != 0))
+            {
                 flags |= SensorStatus.NoBattery;
+            }
 
             return new SensorStatusEvaluationResult(flags, DerivePrimary(flags));
         }
 
-        private static SensorPrimaryStatus DerivePrimary(SensorStatus f)
+        private static SensorPrimaryStatus DerivePrimary(SensorStatus flags)
         {
-            if ((f & SensorStatus.NoBattery) != 0) return SensorPrimaryStatus.NoBattery;
-            if ((f & SensorStatus.LowBattery) != 0) return SensorPrimaryStatus.LowBattery;
-            if ((f & SensorStatus.Stale) != 0) return SensorPrimaryStatus.Stale;
-            if ((f & SensorStatus.Reporting) != 0) return SensorPrimaryStatus.Reporting;
+            if ((flags & SensorStatus.Migrated) != 0) return SensorPrimaryStatus.Unknown;
+            if ((flags & SensorStatus.NoBattery) != 0) return SensorPrimaryStatus.NoBattery;
+            if ((flags & SensorStatus.LowBattery) != 0) return SensorPrimaryStatus.LowBattery;
+            if ((flags & SensorStatus.Stale) != 0) return SensorPrimaryStatus.Stale;
+            if ((flags & SensorStatus.Reporting) != 0) return SensorPrimaryStatus.Reporting;
             return SensorPrimaryStatus.Unknown;
         }
 

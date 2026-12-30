@@ -89,7 +89,9 @@
         public static readonly string[] VersionUpdateSettings = [
             RootProjectURL,
             VersionUpdateEndpoint,
-            RemoteDeviceId
+            RemoteDeviceId,
+            CheckForUpdatesEnabled,
+            AutomaticUpdatesEnabled
             ];
 
     }

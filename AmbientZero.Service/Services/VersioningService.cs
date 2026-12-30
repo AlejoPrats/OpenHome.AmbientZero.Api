@@ -34,21 +34,32 @@ namespace AmbientZero.Service.Services
             _logger = logger;
         }
 
-        public async Task<IEnumerable<VersioningResponse>?> UpdateRemoteVersion()
+        public async Task<IEnumerable<VersioningResponse>?> UpdateRemoteVersion(bool isScheduledJob = false)
         {
-            using var client = new HttpClient();
-            var remoteServerInformation =
+            var updateVersionInformation =
                 _applicationSettingRepository.GetApplicationSettingsCollection(ApplicationSettingsConstants
                     .VersionUpdateSettings);
+
+            if (isScheduledJob)
+            { 
+                bool isAutomaticCheckDisabled = updateVersionInformation.First(x => x.SettingName == ApplicationSettingsConstants.CheckForUpdatesEnabled).SettingValue! == "0";
+
+                if (isAutomaticCheckDisabled)
+                {
+                    return null;
+                }
+            }
+
+            using var client = new HttpClient();
             var applicationVersion = _applicationVersionRepository.GetApplicationVersions();
 
             try
             {
-                string url = remoteServerInformation!
+                string url = updateVersionInformation!
                     .First(x => x.SettingName == ApplicationSettingsConstants.RootProjectURL).SettingValue!;
-                string versionEndpoint = remoteServerInformation!
+                string versionEndpoint = updateVersionInformation!
                     .First(x => x.SettingName == ApplicationSettingsConstants.VersionUpdateEndpoint).SettingValue!;
-                string remoteDeviceId = remoteServerInformation!
+                string remoteDeviceId = updateVersionInformation!
                     .First(x => x.SettingName == ApplicationSettingsConstants.RemoteDeviceId).SettingValue!;
                 var response = await client.GetFromJsonAsync<VersionInfoRemoteResponse[]>(
                     string.Format("{0}/{1}?id={2}", url, versionEndpoint, remoteDeviceId), new JsonSerializerOptions()

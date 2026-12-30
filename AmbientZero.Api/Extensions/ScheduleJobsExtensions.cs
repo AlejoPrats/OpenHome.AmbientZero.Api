@@ -7,6 +7,7 @@ namespace AmbientZero.Api.Extensions
         public static void AddScheduledJobs(this IServiceCollection services)
         {
             services.AddTransient<RebootJob>();
+            services.AddTransient<VersionCheckJob>();
         }
     }
 }

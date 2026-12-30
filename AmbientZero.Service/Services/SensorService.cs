@@ -77,8 +77,9 @@ namespace AmbientZero.Service.Services
                 var sensorStatusResult = SensorStatusHelper.EvaluateStatus(new SensorStatusInput
                 {
                     LastReportAt = sensor.LastReadingTime,
-                    BatteryPercentage = sensor.BatteryPercentage!.Value,
-                    IsSignaling = sensor.IsSignaling!.Value
+                    BatteryPercentage = sensor.BatteryPercentage ?? 0,
+                    IsMigrated = sensor.IsMigrated!.Value,
+                    IsSignaling = sensor.IsSignaling ?? false
                 },
                 DateTimeOffset.UtcNow,
                 new SensorStatusThresholds());
@@ -112,7 +113,8 @@ namespace AmbientZero.Service.Services
                 BatteryPercentage = GetBatteryPercentage(sensor.ADCReading, minBatteryValue, maxBatteryValue),
                 DeviceVirtualName = sensor.DeviceVirtualName,
                 Id = sensor.Id,
-                IsSignaling = sensor.IsSignaling,
+                IsSignaling = sensor.IsSignaling ?? false,
+                Version = sensor.Version ?? string.Empty,
                 SensorSetting = new SensorSettingResult
                 {
                     DeviceId = sensor.Settings!.DeviceId,
@@ -133,8 +135,9 @@ namespace AmbientZero.Service.Services
             var sensorStatusResult = SensorStatusHelper.EvaluateStatus(new SensorStatusInput
             {
                 LastReportAt = sensorResult.LastReadingTime,
-                BatteryPercentage = sensorResult.BatteryPercentage!.Value,
-                IsSignaling = sensorResult.IsSignaling!.Value
+                BatteryPercentage = sensorResult.BatteryPercentage ?? 0,
+                IsMigrated = sensor.IsMigrated,
+                IsSignaling = sensorResult.IsSignaling ?? false
             },
             DateTimeOffset.UtcNow,
             new SensorStatusThresholds()

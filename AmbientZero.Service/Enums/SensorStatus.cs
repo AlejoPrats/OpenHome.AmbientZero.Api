@@ -13,6 +13,7 @@ namespace AmbientZero.Service.Enums
         LowBattery = 1 << 2,
         CriticalBattery = 1 << 3,
         Signaling = 1 << 4,
-        NoBattery = 1 << 5
+        NoBattery = 1 << 5,
+        Migrated = 1 << 6
     }
 }

@@ -101,6 +101,7 @@ if (customArgs.Length > 0)
 app.Services.UseScheduler(scheduler =>
 {
     scheduler.Schedule<RebootJob>().Daily();
+    scheduler.Schedule<VersionCheckJob>().Cron("0 12 * * 1");
 });
 
 app.UseResponseCompression();

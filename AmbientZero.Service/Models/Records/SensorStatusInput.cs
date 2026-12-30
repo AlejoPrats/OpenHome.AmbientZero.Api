@@ -8,5 +8,6 @@ namespace AmbientZero.Service.Models.Records
     public readonly record struct SensorStatusInput(
     double BatteryPercentage,
     DateTimeOffset? LastReportAt,
+    bool IsMigrated,
     bool IsSignaling);
 }

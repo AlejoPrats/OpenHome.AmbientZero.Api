@@ -13,12 +13,14 @@ namespace AmbientZero.Service.Mappers
             var flags = result.Flags;
 
             var battery =
+                (flags & SensorStatus.Migrated) != 0 ? BatteryStatus.Unknown :
                 (flags & SensorStatus.CriticalBattery) != 0 ? BatteryStatus.Critical :
                 (flags & SensorStatus.LowBattery) != 0 ? BatteryStatus.Low :
                 (flags & SensorStatus.Reporting) != 0 ? BatteryStatus.Ok :
-                                                          BatteryStatus.Unknown;
+                                                          BatteryStatus.Ok;
 
             var network =
+                (flags & SensorStatus.Migrated) != 0 ? NetworkStatus.Unknown :
                 (flags & SensorStatus.Stale) != 0 ? NetworkStatus.Stale :
                 (flags & SensorStatus.Reporting) != 0 ? NetworkStatus.Reporting :
                                                     NetworkStatus.Unknown;
@@ -27,6 +29,7 @@ namespace AmbientZero.Service.Mappers
                 Battery: battery,
                 Network: network,
                 IsSignaling: (flags & SensorStatus.Signaling) != 0,
+                IsMigrated: (flags & SensorStatus.Migrated) != 0,
                 Severity: result.Primary);
         }
     }

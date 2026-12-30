@@ -15,10 +15,10 @@ namespace AmbientZero.Tests.Unit.Helpers
         private static readonly SensorStatusThresholds _defaults = new();
 
         // Defaults: report 5 min ago, ADC 50%, no signaling, no previous flags.
-        private static SensorStatusEvaluationResult Eval(double batteryPercentage = 50,TimeSpan? reportAge = null,bool isSignaling = false,SensorStatusThresholds? thresholds = null)
+        private static SensorStatusEvaluationResult Eval(double batteryPercentage = 50, TimeSpan? reportAge = null, bool isSignaling = false, bool isMigrated = false, SensorStatusThresholds? thresholds = null)
         {
             var lastReportAt = reportAge is null ? _now.AddMinutes(-5) : _now - reportAge.Value;
-            var input = new SensorStatusInput(batteryPercentage,lastReportAt,isSignaling);
+            var input = new SensorStatusInput(batteryPercentage, lastReportAt, isMigrated, isSignaling);
 
             return SensorStatusHelper.EvaluateStatus(input, _now, thresholds ?? _defaults);
         }
@@ -73,7 +73,7 @@ namespace AmbientZero.Tests.Unit.Helpers
         //////////////////////////
         //// Critical battery ////
         //////////////////////////
-        
+
         [Fact]
         public void Evaluate_CriticalBattery_IsNoBattery_EvenWhenReporting()
         {
@@ -88,14 +88,14 @@ namespace AmbientZero.Tests.Unit.Helpers
         {
             var sensorStatusEvaluationResult = Eval(batteryPercentage: 3, reportAge: TimeSpan.FromMinutes(70));
 
-            Assert.Equal(SensorStatus.CriticalBattery | SensorStatus.Stale | SensorStatus.NoBattery,sensorStatusEvaluationResult.Flags);
+            Assert.Equal(SensorStatus.CriticalBattery | SensorStatus.Stale | SensorStatus.NoBattery, sensorStatusEvaluationResult.Flags);
             Assert.Equal(SensorPrimaryStatus.NoBattery, sensorStatusEvaluationResult.Primary);
         }
 
         /////////////////////////////////////
         //// Stale (healthy ADC, silent) ////
         /////////////////////////////////////
-        
+
         [Fact]
         public void Evaluate_HealthyAdcButSilent_IsStaleNotDead()
         {
@@ -116,7 +116,7 @@ namespace AmbientZero.Tests.Unit.Helpers
         /////////////////////////////////////////////
         //// Signaling (transient, from payload) ////
         /////////////////////////////////////////////
-        
+
         [Fact]
         public void Evaluate_SignalingWithLowBattery_KeepsBoth()
         {
